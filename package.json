@@ -1,18 +1,30 @@
 {
-  "name": "DC_Chess",
-  "version": "0.1.0",
-  "description": "DC chess game ",
-  "main": "app.js",
+  "name": "clausewitzian-chess-rebuild",
+  "version": "1.0.0",
+  "private": true,
   "engines": {
     "node": ">=22.0.0"
   },
+  "workspaces": [
+    "packages/game",
+    "apps/server",
+    "apps/web"
+  ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "npm run typecheck && npm run build:web",
+    "build:web": "npm run build --workspace @clausewitzian/web",
+    "build:server": "npm run typecheck",
+    "dev:web": "npm run dev --workspace @clausewitzian/web",
+    "dev:server": "npm run dev --workspace @clausewitzian/server",
+    "start:server": "npm run start --workspace @clausewitzian/server",
+    "test": "tsx --test packages/game/src/*.test.ts",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "express": "^4.10.2",
-    "mongodb": "^3.2.3",
-    "socket.io": "^4.8.4",
-    "uuid": "3.3.2"
+    "tsx": "^4.19.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "typescript": "^5.8.3"
   }
 }

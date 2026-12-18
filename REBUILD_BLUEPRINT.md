@@ -120,15 +120,16 @@ The stages are cumulative levels of completion. Stage 1 creates a trusted, playa
 
 ### Confirmed direction (from the project owner)
 
-- Target both **local/offline LAN and hosted web** use.
+- Host the playable website on **Vercel**, with a **Render** realtime server and **MongoDB Atlas** persistence. GitHub Pages was considered but is not suitable for this multiplayer server.
 - Use the companion guide as the initial rules baseline; resolve code/document mismatches in favor of the guide, then conduct a post-build review before changing the game design.
-- Include all listed player-facing capabilities in Stage 1: online two-player play, guest names and accounts, chat, saved games/reconnect, dashboard, spectating, and replay.
+- The first online release is **guest-first**; registered accounts and email/password recovery are deferred.
+- Include these player-facing capabilities in Stage 1: online two-player play, guest names, chat, saved games/reconnect, dashboard, spectating, and replay.
 - Recommend a supported TypeScript stack rather than preserving the legacy stack.
 - Plan for two concurrent players initially (assumed to mean one active two-player match; confirm if you mean two simultaneous matches).
 - The owner reports this is a fork and confirms authority to reuse/modify the project materials. Keep all applicable original and third-party notices and verify any item-specific requirements before redistribution.
 - “Credits” means Copilot credits, but the owner will confirm the plan/model. Therefore the credit range below remains provisional and is not a billing quote.
 
-**Provisional stack to validate before coding:** TypeScript + React/Vite for the browser UI; a supported Node.js LTS server with TypeScript and Socket.IO for realtime play; PostgreSQL for saved matches/history; Docker Compose or equivalent to make the same service set usable on a LAN and in hosted deployment. The final choice should account for the offline environment and the intended hosting provider.
+**Selected stack:** TypeScript + React/Vite for the browser UI; Node.js + Socket.IO for authoritative realtime play; MongoDB Atlas for persisted sessions, games, and chat; Vercel for the web frontend; and Render for the game server. Local development uses a local MongoDB instance. See [`HOSTING.md`](./HOSTING.md) for deployment settings.
 
 **Guide-first rule defaults for acceptance tests:** disable castling; count a turn as one move by each side, with the turn limit applying after Black's move; preserve the guide's no-checkmate/no-draw termination and actual King capture; in the dual-King-Capture case use no ordinary turn cap and finish on a King capture (do not copy the finite 300-move workaround); retain the guide's pawn setup and promotion rules. The post-build review may change these only as an explicit rules revision.
 
@@ -142,19 +143,23 @@ The stages are cumulative levels of completion. Stage 1 creates a trusted, playa
 - Establish a supported runtime, build/test scripts, source layout, API/event contracts, logging, and environment-based configuration.
 - Implement a deterministic, independently testable game domain: custom setup and budgets; legal moves; fog/jamming and threat visibility; friction; pass; turns; scoring; victory comparison; resignation; and game lifecycle.
 - Put authoritative game state on the server. Validate player identity, game membership, whose turn it is, move legality, configuration bounds, and state transitions on every action. Use per-game rooms and player-specific state/view messages.
-- Build responsive guest/account entry, lobby, invitations, setup, game board, status, scoring, chat, and end-of-game screens.
+- Build responsive guest entry, lobby, invitations, setup, game board, status, scoring, chat, and end-of-game screens. Registered accounts are deferred.
 - Add durable game records, reconnect/resume, dashboard, authorized read-only spectating, and replay from the same authoritative move history.
 - Provide repeatable LAN and hosted deployment configurations. Start with a two-player match target; confirm whether the concurrency target also includes additional matches or spectators.
 - Add unit tests for each rule and integration tests for a complete two-browser match; include regression tests for every guide/code discrepancy.
 
 **Acceptance checks**
 
-- A legal match can be completed in two independent browsers without relying on client-supplied board state; both guest and account entry paths work.
+- A legal match can be completed in two independent browsers without relying on client-supplied board state; the guest entry path works. Registered accounts are not part of this release.
 - No opponent piece or victory condition is sent to a player unless the rules say it is visible.
 - Restart/reconnect, dashboard, spectating, and replay behavior match the persisted canonical match history, with no silent game corruption.
 - Rule tests pass for each agreed edge case; accessibility and basic mobile layout are checked.
 
 **Estimated agent work units:** 35–55 focused implementation/review/test chunks. The expanded Stage 1 feature selection makes this larger than a rules-only MVP.
+
+### Current implementation checkpoint
+
+The `rebuild/hosted-mvp` branch contains the shared rules package and focused rule tests, a Socket.IO/MongoDB server, a Vite/React browser client, and Render/Vercel setup documentation. The 12 rules tests, full TypeScript check, production web build, and dependency audit pass. A local MongoDB integration smoke test covered invites, setup, moves, private views, chat, spectating, replay, and game recovery after a server restart. This is not yet a production deployment: the owner must privately configure Atlas, Render, and Vercel values and perform a hosted two-browser acceptance test. Per-piece admin tuning and registered accounts remain deferred.
 
 ### Stage 2 — Full multiplayer operations and usability
 

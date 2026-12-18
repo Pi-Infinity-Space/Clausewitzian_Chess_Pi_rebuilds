@@ -1,6 +1,10 @@
 # Clausewitzian (Dead Carl) Chess
 Pleaes note the license and disclaimers in this README
 
+## Hosted rebuild
+
+The current hosted rebuild is a Vercel frontend, Render realtime server, and MongoDB Atlas database. Setup instructions, required environment variables, and local development steps are in [`HOSTING.md`](HOSTING.md). The legacy prototype described below remains in the repository for reference.
+
 ## Purpose
 This tool is a chess variant designed to demonstrate the possibility of modeling complex cognitive concepts in simple, well-known games. More specifically, the effort that led to the tool’s creation focused on understanding the complications that arise in complex systems of systems. It is important to note that in its current form the tool is an engineering prototype. The focus was on modeling concepts and not about game polish or production level development. We leave further polishing to future efforts and/or to the open source community.
 
@@ -21,7 +25,7 @@ Our conclusion is that we have successfully modeled fog of war, friction, compos
 ## Known Issues / Next Steps
 We categorize future efforts along three main lines. The first is fixing errors and problems that exist in the code base. The second is improving, adjusting, or balancing existing game elements. Finally, the third category is progressing on additional features that do not exist. As a general note, the tool would benefit significantly from polishing and user interface improvements; unfortunately, this was out of scope for the current effort.
 
-# Getting Started
+## Legacy prototype (reference only)
 ## Prerequisites
 The basic requirements for this application are node.js, socket.io, express.js, and mongodb. Please view the [companion guide PDF](Clausewitzian_Chess_v6.pdf) for more information regarding the game details, installation, etc...
 

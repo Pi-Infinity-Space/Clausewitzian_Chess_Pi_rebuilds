@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: clausewitzian-chess-server
+    runtime: node
+    buildCommand: npm ci && npm run build:server
+    startCommand: npm run start:server
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 22.15.0
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        value: clausewitzian_chess
+      - key: FRONTEND_ORIGINS
+        sync: false
