@@ -35,11 +35,12 @@
 let express = require('express');
 const util = require('util');
 const uuidv4 = require('uuid/v4');
+const { Server } = require('socket.io');
 let app = express();
 app.use(express.static('public'));
 app.use(express.static('dashboard'));
 let http = require('http').Server(app);
-let io = require('socket.io')(http);
+let io = new Server(http);
 
 // Set port to the port specified by the environment variable, or if not specified, use port 3000
 let port = process.env.PORT || 3000;
